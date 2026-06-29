@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khách Sạn Luxury - Đặt Phòng & Quản Lý</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased pb-20">
+    <nav
+      class="absolute inset-x-0 top-0 z-50 px-6 py-4 flex items-center justify-between text-white bg-[#05070c]/70 backdrop-blur-xl border-b border-white/10 shadow-lg"
+    >
+      <div
+        class="flex items-center gap-3 cursor-pointer"
+        onclick="window.location.reload()"
+      >
+        <div
+          class="flex h-12 w-12 items-center justify-center rounded-3xl bg-amber-400/15 text-amber-300 shadow-[0_20px_40px_rgba(251,191,36,0.15)]"
+        >
+          <span class="text-lg font-black">L</span>
+        </div>
+        <div>
+          <p class="text-sm uppercase tracking-[0.45em] text-amber-200">
+            Luxury Hotel
+          </p>
+          <p class="text-[11px] text-slate-300">Đẳng cấp 5 sao</p>
+        </div>
+      </div>
+      <div
+        id="authNavZone"
+        class="text-sm font-medium flex items-center gap-4"
+      ></div>
+    </nav>
+
+    <button
+      onclick="openMyBookings()"
+      class="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full border border-slate-700 bg-[#05070c] px-5 py-3 text-sm font-semibold text-white shadow-2xl transition-transform duration-300 hover:scale-105"
+    >
+      🎟️ Phòng Của Tôi
+      <span
+        id="bookingCountBadge"
+        class="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] text-white"
+        >0</span
+      >
+    </button>
+
+    <section
+      class="hero-wrap relative min-h-[800px] overflow-hidden bg-slate-950/10 px-4 pb-20 pt-28 text-left"
+    >
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style="
+          background-image: url(&quot;https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920&quot;);
+        "
+      ></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-slate-950/90"
+      ></div>
+      <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.12),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(251,191,36,0.14),_transparent_20%)] pointer-events-none"
+      ></div>
+
+      <div
+        class="relative z-10 mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1.2fr_0.9fr] items-end"
+      >
+        <div class="max-w-3xl space-y-6 text-slate-100">
+          <div
+            class="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-slate-100 backdrop-blur-md"
+          >
+            <span
+              class="h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse"
+            ></span>
+            Trải nghiệm nghỉ dưỡng đỉnh cao
+          </div>
+
+          <h1
+            class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+          >
+            Không Gian Nghỉ Dưỡng Sang Trọng
+          </h1>
+          <p class="max-w-2xl text-base leading-8 text-slate-200/90 sm:text-lg">
+            Trải nghiệm dịch vụ đẳng cấp 5 sao tại các điểm đến hàng đầu Việt
+            Nam.
+          </p>
+
+          <div class="flex flex-col items-start gap-4 sm:flex-row">
+            <button
+              onclick="searchRooms()"
+              class="inline-flex items-center justify-center rounded-full bg-amber-400 px-8 py-3 text-sm font-semibold text-slate-950 shadow-xl transition hover:bg-amber-300"
+            >
+              Tìm phòng sang trọng
+            </button>
+            <a
+              href="#roomContainer"
+              onclick="
+                scrollToRooms();
+                return false;
+              "
+              class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-8 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+            >
+              Xem phòng nổi bật
+            </a>
+          </div>
+        </div>
+
+        <div class="relative w-full">
+          <div
+            class="hero-card mx-auto w-full rounded-[2rem] border border-white/10 bg-white/95 p-8 shadow-[0_30px_80px_rgba(15,23,42,0.18)] backdrop-blur-xl text-left"
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="space-y-2">
+                <p
+                  class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500"
+                >
+                  📍 Điểm đến
+                </p>
+                <select
+                  id="dstInput"
+                  class="hero-input w-full rounded-2xl bg-slate-50/95 p-3 border border-slate-200 text-sm font-medium"
+                >
+                  <option value="Đà Nẵng">Đà Nẵng</option>
+                  <option value="Hạ Long">Hạ Long</option>
+                  <option value="Hà Nội">Hà Nội</option>
+                  <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+                </select>
+              </div>
+
+              <div class="space-y-2">
+                <p
+                  class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500"
+                >
+                  👥 Số lượng khách
+                </p>
+                <select
+                  id="gstInput"
+                  class="hero-input w-full rounded-2xl bg-slate-50/95 p-3 border border-slate-200 text-sm"
+                >
+                  <option value="1">1 Khách</option>
+                  <option value="2" selected>2 Khách</option>
+                  <option value="3">3 Khách</option>
+                  <option value="4">4+ Khách</option>
+                </select>
+              </div>
+
+              <div class="space-y-2">
+                <p
+                  class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500"
+                >
+                  📅 Ngày nhận phòng
+                </p>
+                <input
+                  type="date"
+                  id="ciInput"
+                  class="hero-input w-full rounded-2xl bg-slate-50/95 p-3 border border-slate-200 text-sm"
+                  required
+                />
+              </div>
+
+              <div class="space-y-2">
+                <p
+                  class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500"
+                >
+                  ⏱️ Giờ nhận phòng
+                </p>
+                <input
+                  type="time"
+                  id="ciTime"
+                  value="14:00"
+                  class="hero-input w-full rounded-2xl bg-slate-50/95 p-3 border border-slate-200 text-sm"
+                  required
+                />
+              </div>
+
+              <div class="space-y-2">
+                <p
+                  class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500"
+                >
+                  📅 Ngày trả phòng
+                </p>
+                <input
+                  type="date"
+                  id="coInput"
+                  class="hero-input w-full rounded-2xl bg-slate-50/95 p-3 border border-slate-200 text-sm"
+                  required
+                />
+              </div>
+
+              <div class="space-y-2">
+                <p
+                  class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500"
+                >
+                  ⏱️ Giờ trả phòng
+                </p>
+                <input
+                  type="time"
+                  id="coTime"
+                  value="12:00"
+                  class="hero-input w-full rounded-2xl bg-slate-50/95 p-3 border border-slate-200 text-sm"
+                  required
+                />
+              </div>
+            </div>
+
+            <div
+              class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p
+                id="searchError"
+                class="hidden text-sm font-semibold text-rose-500"
+              >
+                ⚠️ Thời gian trả phòng phải sau thời gian nhận phòng!
+              </p>
+              <button
+                onclick="searchRooms()"
+                class="w-full rounded-2xl bg-[#05070c] px-6 py-4 text-sm font-semibold text-white shadow-xl transition hover:bg-slate-900 sm:w-auto"
+              >
+                Tìm Phòng Trống
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative px-4 pb-16">
+      <div
+        class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-slate-200/70 bg-white/95 shadow-[0_40px_120px_rgba(15,23,42,0.10)]"
+      >
+        <div class="grid gap-4 p-6 md:grid-cols-3">
+          <div
+            class="rounded-[1.5rem] bg-slate-950/95 p-6 text-white shadow-xl border border-white/10"
+          >
+            <p class="text-xs uppercase tracking-[0.32em] text-slate-400">
+              Ultimate Hospitality
+            </p>
+            <h3 class="mt-4 text-2xl font-semibold leading-tight">
+              Dịch vụ quản gia 24/7
+            </h3>
+            <p class="mt-3 text-sm text-slate-300 leading-7">
+              Chúng tôi chăm sóc mọi chi tiết từ đặt xe, bàn ăn, spa đến yêu cầu
+              đặc biệt của quý khách.
+            </p>
+          </div>
+          <div
+            class="rounded-[1.5rem] bg-slate-50 p-6 shadow-xl border border-slate-200/80"
+          >
+            <p class="text-xs uppercase tracking-[0.32em] text-slate-500">
+              Relax & Recharge
+            </p>
+            <h3
+              class="mt-4 text-2xl font-semibold leading-tight text-slate-900"
+            >
+              Bể bơi vô cực & Spa
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 leading-7">
+              Trải nghiệm hồ bơi ngoài trời và liệu trình chăm sóc sức khỏe để
+              nghỉ dưỡng đúng nghĩa.
+            </p>
+          </div>
+          <div
+            class="rounded-[1.5rem] bg-slate-50 p-6 shadow-xl border border-slate-200/80"
+          >
+            <p class="text-xs uppercase tracking-[0.32em] text-slate-500">
+              Exclusive Comfort
+            </p>
+            <h3
+              class="mt-4 text-2xl font-semibold leading-tight text-slate-900"
+            >
+              Không gian riêng tư sang trọng
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 leading-7">
+              Mỗi phòng được thiết kế để mang lại sự thư thái tối đa, tách biệt
+              và tinh tế cho từng khách hàng.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 px-4 max-w-7xl mx-auto">
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div
+          class="glass-card p-6 rounded-[1.75rem] border border-slate-200/70 bg-white/85 shadow-[0_24px_80px_rgba(15,23,42,0.08)]"
+        >
+          <p class="text-xs uppercase tracking-[0.32em] text-slate-500">
+            Điểm nhấn dịch vụ
+          </p>
+          <h3 class="mt-4 text-2xl font-semibold text-slate-900">
+            Trải nghiệm chuẩn 5 sao
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-7">
+            Mọi chi tiết được chăm chút, từ phong cách nội thất đến dịch vụ
+            riêng biệt dành cho quý khách.
+          </p>
+        </div>
+        <div
+          class="glass-card p-6 rounded-[1.75rem] border border-slate-200/70 bg-white/85 shadow-[0_24px_80px_rgba(15,23,42,0.08)]"
+        >
+          <p class="text-xs uppercase tracking-[0.32em] text-slate-500">
+            Chuẩn mực an toàn
+          </p>
+          <h3 class="mt-4 text-2xl font-semibold text-slate-900">
+            Quy trình sạch sẽ và an tâm
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-7">
+            Vệ sinh hoàn hảo mỗi ngày, phục vụ chu đáo và bảo mật thông tin
+            khách hàng tối ưu.
+          </p>
+        </div>
+        <div
+          class="glass-card p-6 rounded-[1.75rem] border border-slate-200/70 bg-white/85 shadow-[0_24px_80px_rgba(15,23,42,0.08)]"
+        >
+          <p class="text-xs uppercase tracking-[0.32em] text-slate-500">
+            Phản hồi khách hàng
+          </p>
+          <h3 class="mt-4 text-2xl font-semibold text-slate-900">
+            Hơn 4.8/5 đánh giá hài lòng
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-7">
+            Được yêu thích bởi khách hàng trong nước và quốc tế với trải nghiệm
+            chất lượng, sang trọng và tiện nghi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center mb-12 space-y-2">
+        <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+          Danh Sách Phòng Nghỉ Phù Hợp
+        </h2>
+        <p
+          id="searchSubtext"
+          class="text-slate-500 max-w-2xl mx-auto text-sm font-light"
+        >
+          Hiển thị các lựa chọn tốt nhất dựa trên bộ lọc của bạn
+        </p>
+      </div>
+      <div
+        id="roomContainer"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+      ></div>
+    </section>
+
+    <div
+      id="authModal"
+      class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs hidden"
+      onclick="closeModalOnOut(event, 'authModal')"
+    >
+      <div
+        class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-100"
+      >
+        <div class="flex border-b border-slate-100">
+          <button
+            onclick="switchAuthTab('login')"
+            id="tabLogin"
+            class="flex-1 py-4 text-center font-bold text-sm text-blue-600 border-b-2 border-blue-600"
+          >
+            Đăng Nhập
+          </button>
+          <button
+            onclick="switchAuthTab('register')"
+            id="tabRegister"
+            class="flex-1 py-4 text-center font-bold text-sm text-slate-400 hover:bg-slate-50"
+          >
+            Đăng Ký
+          </button>
+        </div>
+        <form
+          id="loginForm"
+          onsubmit="handleLogin(event)"
+          class="p-6 space-y-4"
+        >
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700">Email *</label
+            ><input
+              type="email"
+              id="loginEmail"
+              class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-900"
+              required
+            />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700"
+              >Mật khẩu *</label
+            ><input
+              type="password"
+              id="loginPassword"
+              class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-900"
+              required
+            />
+          </div>
+          <p id="authError" class="text-rose-500 text-xs hidden"></p>
+          <button
+            type="submit"
+            class="w-full py-3 bg-[#05070c] text-white text-xs font-bold rounded-xl shadow-md uppercase tracking-wider"
+          >
+            Đăng Nhập Ngay
+          </button>
+        </form>
+        <form
+          id="registerForm"
+          onsubmit="handleRegister(event)"
+          class="p-6 space-y-4 hidden"
+        >
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700"
+              >Họ và Tên *</label
+            ><input
+              type="text"
+              id="reg1Name"
+              class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-900"
+              required
+            />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700">Email *</label
+            ><input
+              type="email"
+              id="regEmail"
+              class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-900"
+              required
+            />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700"
+              >Mật khẩu *</label
+            ><input
+              type="password"
+              id="regPassword"
+              class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-900"
+              required
+            />
+          </div>
+          <p id="regError" class="text-rose-500 text-xs hidden"></p>
+          <button
+            type="submit"
+            class="w-full py-3 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-md uppercase tracking-wider"
+          >
+            Tạo Tài Khoản
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="roomDetailsModal"
+      class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs hidden"
+      onclick="closeModalOnOut(event, 'roomDetailsModal')"
+    >
+      <div
+        class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]"
+      >
+        <div
+          class="flex-1 p-6 overflow-y-auto custom-scrollbar space-y-6 border-b md:border-b-0 md:border-r border-slate-100"
+        >
+          <img
+            id="detailRoomImg"
+            src=""
+            class="w-full h-56 object-cover rounded-xl shadow-sm"
+          />
+          <div>
+            <h3 id="detailRoomTitle" class="text-xl font-bold text-slate-900">
+              ---
+            </h3>
+            <p id="detailRoomMeta" class="text-xs text-slate-400 mt-1">---</p>
+          </div>
+
+          <div class="grid gap-3 pt-4 text-sm text-slate-600 md:grid-cols-2">
+            <div class="space-y-2 rounded-2xl bg-slate-100/95 p-4">
+              <div class="flex justify-between">
+                <span class="font-semibold text-slate-700">Diện tích</span>
+                <span id="detailRoomArea" class="font-bold text-slate-900"
+                  >---</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="font-semibold text-slate-700">View</span>
+                <span id="detailRoomView" class="font-bold text-slate-900"
+                  >---</span
+                >
+              </div>
+            </div>
+            <div class="rounded-2xl bg-slate-100/95 p-4">
+              <p
+                class="text-[11px] uppercase tracking-[0.24em] text-slate-500 mb-2"
+              >
+                Điểm nổi bật
+              </p>
+              <p id="detailRoomHighlights" class="text-sm text-slate-700">
+                ---
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-slate-100">
+            <h4 class="text-sm font-bold text-slate-900">Mô tả phòng</h4>
+            <p
+              id="detailRoomDescription"
+              class="text-sm leading-7 text-slate-600"
+            >
+              ---
+            </p>
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-slate-100">
+            <h4 class="text-sm font-bold text-slate-900">Tiện nghi nổi bật</h4>
+            <ul
+              id="detailRoomFeatures"
+              class="grid gap-2 text-xs text-slate-600 sm:grid-cols-2"
+            ></ul>
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-slate-100">
+            <h4 class="text-sm font-bold text-slate-900">
+              Đánh Giá Từ Khách Hàng
+            </h4>
+
+            <div
+              id="commentsList"
+              class="space-y-3 max-h-48 overflow-y-auto pr-1"
+            ></div>
+
+            <div
+              id="commentFormZone"
+              class="bg-slate-50 p-4 rounded-xl border border-slate-200/60 space-y-3"
+            >
+              <p class="text-xs font-bold text-slate-700">
+                Để lại đánh giá của bạn:
+              </p>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs text-slate-500">Điểm số:</span>
+                <select
+                  id="commentRating"
+                  class="p-1.5 border border-slate-200 bg-white rounded-lg text-xs font-bold text-amber-500"
+                >
+                  <option value="5">⭐⭐⭐⭐⭐ 5 Sao</option>
+                  <option value="4">⭐⭐⭐⭐ 4 Sao</option>
+                  <option value="3">⭐⭐⭐ 3 Sao</option>
+                  <option value="2">⭐⭐ 2 Sao</option>
+                  <option value="1">⭐ 1 Sao</option>
+                </select>
+              </div>
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="commentTextInput"
+                  placeholder="Nhập nhận xét của bạn về căn phòng..."
+                  class="flex-1 px-3 py-2 border border-slate-200 bg-white rounded-xl text-xs"
+                />
+                <button
+                  onclick="submitComment()"
+                  class="px-4 py-2 bg-[#05070c] text-white text-xs font-semibold rounded-xl"
+                >
+                  Gửi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="w-full md:w-[320px] bg-slate-50/60 p-6 flex flex-col justify-between"
+        >
+          <div class="space-y-4">
+            <h3
+              class="text-sm font-bold text-slate-900 uppercase tracking-wide"
+            >
+              Thông Tin Đặt Phòng
+            </h3>
+            <div
+              class="text-xs space-y-2 text-slate-500 bg-white p-3 rounded-xl border border-slate-100"
+            >
+              <div class="flex justify-between">
+                <span>Nhận phòng:</span
+                ><span id="detailCheckIn" class="font-medium text-slate-800"
+                  >---</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span>Trả phòng:</span
+                ><span id="detailCheckOut" class="font-medium text-slate-800"
+                  >---</span
+                >
+              </div>
+              <div
+                class="flex justify-between border-t border-slate-50 pt-2 font-bold"
+              >
+                <span id="detailBasePrice">0đ x 0 đêm</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-baseline pt-2">
+              <span class="text-xs font-semibold text-slate-900"
+                >Ước tính tổng:</span
+              >
+              <span
+                id="detailGrandTotal"
+                class="text-xl font-bold text-slate-900"
+                >0đ</span
+              >
+            </div>
+          </div>
+          <div class="pt-6 flex gap-2">
+            <button
+              onclick="closeModal('roomDetailsModal')"
+              class="px-4 py-3 bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl"
+            >
+              Đóng
+            </button>
+            <button
+              onclick="goToPaymentStep()"
+              class="flex-1 py-3 bg-blue-600 text-white font-bold text-xs rounded-xl shadow-md text-center"
+            >
+              Tiến Hành Đặt Phòng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="paymentModal"
+      class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs hidden"
+      onclick="closeModalOnOut(event, 'paymentModal')"
+    >
+      <div
+        class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[92vh]"
+      >
+        <form
+          id="paymentForm"
+          onsubmit="executePayment(event)"
+          class="flex-1 p-6 md:p-8 overflow-y-auto custom-scrollbar space-y-6"
+        >
+          <h3
+            class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3"
+          >
+            💳 Phương Thức Thanh Toán
+          </h3>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="btnCC"
+              onclick="setPaymentMethod('cc')"
+              class="py-3 border-2 border-blue-600 rounded-xl bg-blue-50 font-semibold text-xs flex flex-col items-center justify-center gap-1 text-blue-800"
+            >
+              💳 Thẻ Tín Dụng / Ghi Nợ
+            </button>
+            <button
+              type="button"
+              id="btnPP"
+              onclick="setPaymentMethod('pp')"
+              class="py-3 border border-slate-200 rounded-xl text-slate-500 font-bold text-xs flex flex-col items-center justify-center gap-0.5 hover:bg-slate-50"
+            >
+              Ví PayPal
+            </button>
+          </div>
+
+          <div id="ccFields" class="space-y-4">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700"
+                >Số thẻ *</label
+              ><input
+                type="text"
+                id="ccNumber"
+                placeholder="1234567890123456"
+                pattern="\d{16}"
+                class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm"
+                required
+              />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700"
+                >Tên trên thẻ *</label
+              ><input
+                type="text"
+                id="ccName"
+                placeholder="NGUYEN VAN A"
+                class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm uppercase"
+                required
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-slate-700"
+                  >Ngày hết hạn *</label
+                ><input
+                  type="text"
+                  id="ccExp"
+                  placeholder="MM/YY"
+                  pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+                  class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm"
+                  required
+                />
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-semibold text-slate-700"
+                  >Mã CVV *</label
+                ><input
+                  type="password"
+                  id="ccCvv"
+                  placeholder="123"
+                  pattern="\d{3,4}"
+                  class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="ppFields" class="space-y-4 hidden">
+            <div
+              class="bg-amber-50 p-4 rounded-xl border border-amber-100 flex gap-3 items-center mb-2"
+            >
+              <p class="text-xs text-amber-800">
+                🔒 Hệ thống sẽ kết nối an toàn tới tài khoản PayPal của bạn.
+              </p>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700"
+                >Email PayPal *</label
+              ><input
+                type="email"
+                id="ppEmail"
+                placeholder="your.email@paypal.com"
+                class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-slate-100">
+            <h4 class="text-sm font-bold text-slate-900 pb-1">
+              Thông Tin Liên Hệ Người Đặt
+            </h4>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-700"
+                >Địa chỉ Email nhận vé *</label
+              ><input
+                type="email"
+                id="guestEmail"
+                placeholder="john@example.com"
+                class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm"
+                required
+              />
+            </div>
+          </div>
+        </form>
+
+        <div
+          class="w-full md:w-[360px] bg-slate-50 p-6 flex flex-col justify-between border-t md:border-l border-slate-200"
+        >
+          <div class="space-y-5">
+            <h3 class="text-base font-bold text-slate-900">Hóa Đơn Chi Tiết</h3>
+            <div
+              class="text-xs space-y-2.5 text-slate-500 border-b border-slate-200 pb-4"
+            >
+              <div class="flex justify-between">
+                <span>Phòng đã chọn:</span
+                ><span
+                  id="summaryRoomTitle"
+                  class="font-bold text-slate-800 text-right max-w-[180px]"
+                  >---</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span>Nhận phòng:</span
+                ><span id="summaryCheckIn" class="font-medium text-slate-800"
+                  >---</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span>Trả phòng:</span
+                ><span id="summaryCheckOut" class="font-medium text-slate-800"
+                  >---</span
+                >
+              </div>
+            </div>
+            <div
+              class="text-xs space-y-2.5 text-slate-500 border-b border-slate-200 pb-4"
+            >
+              <div class="flex justify-between">
+                <span id="summaryBasePrice">0đ x 0 đêm</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Thuế & Phí dịch vụ (12%)</span
+                ><span id="summaryTax" class="text-slate-800">0đ</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-baseline pt-1">
+              <span class="text-xs font-bold text-slate-900"
+                >Tổng cộng thành tiền:</span
+              >
+              <span
+                id="summaryTotalText"
+                class="text-2xl font-black text-slate-900"
+                >0đ</span
+              >
+            </div>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-200 flex gap-3">
+            <button
+              type="button"
+              onclick="closeModal('paymentModal')"
+              class="px-4 py-3 bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl"
+            >
+              Quay Lại
+            </button>
+            <button
+              type="submit"
+              form="paymentForm"
+              class="flex-1 py-3.5 bg-[#05070c] text-white font-bold text-xs rounded-xl shadow-md"
+            >
+              🔒 Xác Nhận Thanh Toán
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="paymentSuccessModal"
+      class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs hidden"
+    >
+      <div
+        class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden text-slate-800 border border-slate-100"
+      >
+        <div
+          class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 text-center text-white relative"
+        >
+          <div
+            class="absolute -bottom-3 -left-3 w-6 h-6 bg-white rounded-full"
+          ></div>
+          <div
+            class="absolute -bottom-3 -right-3 w-6 h-6 bg-white rounded-full"
+          ></div>
+          <div
+            class="w-14 h-14 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mx-auto text-2xl mb-2"
+          >
+            ✓
+          </div>
+          <h3 class="text-xl font-bold tracking-wide">ĐẶT PHÒNG THÀNH CÔNG</h3>
+          <p class="text-emerald-100 text-xs mt-0.5 opacity-90">
+            Cảm ơn quý khách đã lựa chọn dịch vụ của chúng tôi
+          </p>
+        </div>
+
+        <div class="p-6 space-y-5 bg-white">
+          <div class="text-center pb-4 border-b border-slate-200 border-dashed">
+            <p
+              class="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-0.5"
+            >
+              Mã Đơn Phòng / Vé Điện Tử
+            </p>
+            <p
+              id="successTicketId"
+              class="text-lg font-mono font-bold text-blue-600"
+            >
+              ---
+            </p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="flex justify-between items-start">
+              <span class="text-slate-400 font-medium">Khách hàng</span
+              ><span
+                id="successGuestName"
+                class="font-semibold text-right uppercase text-slate-800"
+                >---</span
+              >
+            </div>
+            <div class="flex justify-between items-start">
+              <span class="text-slate-400 font-medium">Tên phòng</span
+              ><span
+                id="successRoomName"
+                class="font-semibold text-right text-slate-800 max-w-[200px]"
+                >---</span
+              >
+            </div>
+            <hr class="border-slate-100 my-2" />
+            <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3 rounded-xl">
+              <div class="space-y-0.5">
+                <span
+                  class="text-[10px] text-slate-400 font-bold uppercase block"
+                  >🕒 Nhận Phòng</span
+                >
+                <p
+                  id="successCheckInDate"
+                  class="font-bold text-slate-800 text-xs"
+                >
+                  ---
+                </p>
+                <p
+                  id="successCheckInTime"
+                  class="text-[11px] text-blue-600 font-semibold font-mono"
+                >
+                  ---
+                </p>
+              </div>
+              <div class="space-y-0.5 border-l border-slate-200 pl-4">
+                <span
+                  class="text-[10px] text-slate-400 font-bold uppercase block"
+                  >🕒 Trả Phòng</span
+                >
+                <p
+                  id="successCheckOutDate"
+                  class="font-bold text-slate-800 text-xs"
+                >
+                  ---
+                </p>
+                <p
+                  id="successCheckOutTime"
+                  class="text-[11px] text-blue-600 font-semibold font-mono"
+                >
+                  ---
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="pt-4 border-t border-slate-200 border-dashed flex justify-between items-center bg-slate-50 -mx-6 px-6 py-3.5"
+          >
+            <div>
+              <span class="font-bold text-slate-800 text-sm block"
+                >Tổng Đã Trả</span
+              >
+              <span class="text-[10px] text-slate-400"
+                >Đã bao gồm 12% Thuế & phí</span
+              >
+            </div>
+            <span
+              id="successTotalPaid"
+              class="text-xl font-black text-emerald-600"
+              >0đ</span
+            >
+          </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 border-t border-slate-100">
+          <button
+            onclick="
+              closeModal('paymentSuccessModal');
+              openMyBookings();
+            "
+            class="w-full py-3 bg-[#05070c] text-white text-xs font-bold rounded-xl shadow-md uppercase tracking-wider"
+          >
+            Xem Danh Sách Đặt Phòng
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="myBookingsModal"
+      class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs hidden"
+      onclick="closeModalOnOut(event, 'myBookingsModal')"
+    >
+      <div
+        class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+      >
+        <div
+          class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50"
+        >
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            🎟️ Lịch Sử Đặt Phòng Của Bạn
+          </h3>
+          <button
+            onclick="closeModal('myBookingsModal')"
+            class="text-slate-400 hover:text-slate-800 text-xl"
+          >
+            &times;
+          </button>
+        </div>
+        <div
+          id="myBookingsList"
+          class="p-6 overflow-y-auto custom-scrollbar space-y-4 flex-1 bg-white"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      id="adminPanelModal"
+      class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-xs hidden"
+      onclick="closeModalOnOut(event, 'adminPanelModal')"
+    >
+      <div
+        class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+      >
+        <div
+          class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50"
+        >
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            🛠️ Bảng Quản Trị
+          </h3>
+          <button
+            onclick="closeModal('adminPanelModal')"
+            class="text-slate-400 hover:text-slate-800 text-xl"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="p-6 overflow-y-auto custom-scrollbar space-y-6 bg-white">
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">
+              Danh sách phòng khách đã đặt
+            </h4>
+            <div id="adminBookingsList" class="space-y-3"></div>
+          </div>
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">
+              Quản lý đánh giá khách hàng
+            </h4>
+            <div id="adminCommentsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
